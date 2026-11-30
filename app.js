@@ -1,7 +1,16 @@
 const http = require('http');
 const express = require('express');
+const bodyParser = require('body-parser');
+
+const authController = require('./controllers/auth');
+const authRoutes = require('./routes/auth');
 
 const app = express();
+
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+app.use('/auth', authRoutes);
 
 app.use((req, res, next) => {
     console.log('Request received');
@@ -14,6 +23,10 @@ app.use((req, res, next) => {
     next();
 });
 
-const server = http.createServer(app);
 
-server.listen(3000);
+//Instead of these lines below we can use EXPRESS listen
+// const server = http.createServer(app);
+
+// server.listen(3000);
+
+app.listen(3000);

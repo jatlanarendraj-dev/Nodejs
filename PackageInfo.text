@@ -1,0 +1,8 @@
+nodemon -> npm install --save-dev nodemon
+-- The Above package will use to auto restart the app in development environment
+
+express -> npm install --save express
+-- Will use for adding middle ware and smooth development purpose
+
+body-parser -> npm install --save body-parser
+-- will use to parse the Incoming Requests
